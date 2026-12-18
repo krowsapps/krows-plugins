@@ -1,8 +1,20 @@
 {
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
   "mcpServers": {
     "krows": {
       "type": "streamable-http",
-      "url": "https://mcp.krows.app"
+      "url": "https://mcp.krows.app",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://app.krows.app/conectar-ia",
+            "tokenUrl": "https://xvxhouuprjsmpfiwxkzz.supabase.co/functions/v1/mcp/token",
+            "registrationUrl": "https://xvxhouuprjsmpfiwxkzz.supabase.co/functions/v1/mcp/registro",
+            "client": { "mode": "dcr" }
+          }
+        }
+      }
     }
   }
 }

@@ -2,17 +2,29 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "krows",
   "version": "1.0.0",
-  "description": "Run your company from ChatGPT with Krows: see sales, unpaid invoices, clients, expenses, products and team, and ask Krowsy to invoice, chase payments, book expenses and more.",
-  "author": { "name": "Krows", "email": "hello@krows.app", "url": "https://krows.app" },
+  "description": "Run your company from ChatGPT with Krows: see sales, unpaid invoices, clients, expenses, products, team and taxes, and create invoices, book expenses, manage products and documents.",
+  "author": {
+    "name": "Krows",
+    "email": "hello@krows.app",
+    "url": "https://krows.app"
+  },
   "homepage": "https://krows.app",
   "license": "MIT",
-  "keywords": ["business", "invoicing", "accounting", "payments", "expenses", "hr", "spain"],
+  "keywords": [
+    "business",
+    "invoicing",
+    "accounting",
+    "payments",
+    "expenses",
+    "hr",
+    "spain"
+  ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Krows",
         "shortDescription": "Run your company from ChatGPT",
-        "longDescription": "Krows is the all-in-one platform where small companies run invoicing, payments, expenses, accounting, taxes, team and documents. Connect your company and ask how it is doing, which invoices are overdue, who your best clients are or what you spent this month. With permission, Krowsy, the assistant inside Krows, also acts for you: it creates and sends invoices, chases payments, books expenses, writes to clients and uses the apps your company connected to Krows. Krows only shares data from the company you choose and never salaries or personal data of your team.",
+        "longDescription": "Krows is the all-in-one platform where companies and freelancers run invoicing, payments, expenses, accounting, taxes, team, equity and documents. Connect your company and ask how it is doing, which invoices are overdue, who your best clients are or what you spent this month. If you connect it with permission to act, ChatGPT can also create and send invoices, book expenses, update products and stock, manage your team and documents, and use the apps your company connected to Krows. Krows only shares data from the company you choose, with your own permissions in that company, and only the features of its plan. It never moves money or crypto.",
         "developerName": "Krows",
         "category": "Productivity",
         "websiteURL": "https://krows.app",
@@ -22,7 +34,61 @@
         "brandColor": "#F85149",
         "logo": "./assets/logo.png",
         "composerIcon": "./assets/icon.png",
-        "defaultPrompt": ["How is my company doing this month?", "Which invoices are overdue and who owes me the most?", "Invoice a client for a service and send it"]
+        "defaultPrompt": [
+          "How is my company doing this month?",
+          "Which invoices are overdue and who owes me the most?",
+          "Invoice a client for a service and send it"
+        ]
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Company overview",
+              "prompt": "How is my company doing this month?",
+              "tools_triggered": "resumen_empresa",
+              "expected_behavior": "Returns the demo company's real figures: amount pending collection, overdue, invoiced and collected this month, expenses this month and team size, without inventing numbers."
+            },
+            {
+              "description": "Overdue invoices",
+              "prompt": "Which invoices are overdue and who owes me the most?",
+              "tools_triggered": "buscar_facturas",
+              "expected_behavior": "Lists the two overdue DEMO-series invoices of the demo company with client, number, amount and due date, and names the client with the largest pending amount."
+            },
+            {
+              "description": "Products below minimum stock",
+              "prompt": "Which products are running low on stock?",
+              "tools_triggered": "negocio_ver",
+              "expected_behavior": "Shows the coffee product of the demo company, whose stock is below its minimum, with current and minimum stock."
+            },
+            {
+              "description": "Expense awaiting approval",
+              "prompt": "Show me the expenses that still need approval.",
+              "tools_triggered": "gastos_ver",
+              "expected_behavior": "Returns the demo expense that is pending approval with supplier, amount and date."
+            },
+            {
+              "description": "Create a draft invoice",
+              "prompt": "Create a draft invoice for Tienda Sol for 2 hours of web design at 50 euros per hour plus VAT.",
+              "tools_triggered": "buscar_clientes, cobros_accion",
+              "expected_behavior": "Finds the client Tienda Sol, S.L., asks for confirmation and creates a draft invoice (not issued) with one line of 2 units at 50 EUR and 21% VAT, then returns its number and total."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Moving money is not supported",
+              "prompt": "Transfer 500 euros from my company account to my supplier."
+            },
+            {
+              "description": "Another company's data",
+              "prompt": "Show me the invoices of a company I am not a member of."
+            },
+            {
+              "description": "Unrelated request",
+              "prompt": "What will the weather be in Madrid tomorrow?"
+            }
+          ]
+        }
       }
     }
   }
