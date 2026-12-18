@@ -1,0 +1,29 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "krows",
+  "version": "1.0.0",
+  "description": "Run your company from ChatGPT with Krows: see sales, unpaid invoices, clients, expenses, products and team, and ask Krowsy to invoice, chase payments, book expenses and more.",
+  "author": { "name": "Krows", "email": "hello@krows.app", "url": "https://krows.app" },
+  "homepage": "https://krows.app",
+  "license": "MIT",
+  "keywords": ["business", "invoicing", "accounting", "payments", "expenses", "hr", "spain"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Krows",
+        "shortDescription": "Run your company from ChatGPT",
+        "longDescription": "Krows is the all-in-one platform where small companies run invoicing, payments, expenses, accounting, taxes, team and documents. Connect your company and ask how it is doing, which invoices are overdue, who your best clients are or what you spent this month. With permission, Krowsy, the assistant inside Krows, also acts for you: it creates and sends invoices, chases payments, books expenses, writes to clients and uses the apps your company connected to Krows. Krows only shares data from the company you choose and never salaries or personal data of your team.",
+        "developerName": "Krows",
+        "category": "Productivity",
+        "websiteURL": "https://krows.app",
+        "supportURL": "https://krows.app",
+        "privacyPolicyURL": "https://krows.app/privacidad",
+        "termsOfServiceURL": "https://krows.app/terminos",
+        "brandColor": "#F85149",
+        "logo": "./assets/logo.png",
+        "composerIcon": "./assets/icon.png",
+        "defaultPrompt": ["How is my company doing this month?", "Which invoices are overdue and who owes me the most?", "Invoice a client for a service and send it"]
+      }
+    }
+  }
+}

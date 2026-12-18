@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "krows": {
+      "type": "streamable-http",
+      "url": "https://mcp.krows.app"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "name": "krows",
+  "displayName": "Krows",
+  "version": "1.0.0",
+  "description": "Run your company from Claude with Krows: see sales, unpaid invoices, clients, expenses, products and team, and ask Krowsy to invoice, chase payments, book expenses and more.",
+  "author": {
+    "name": "Krows",
+    "url": "https://krows.app",
+    "email": "hello@krows.app"
+  },
+  "homepage": "https://krows.app",
+  "license": "MIT",
+  "keywords": [
+    "business",
+    "invoicing",
+    "accounting",
+    "payments",
+    "expenses",
+    "hr",
+    "spain"
+  ],
+  "mcpServers": {
+    "krows": {
+      "type": "http",
+      "url": "https://mcp.krows.app"
+    }
+  }
+}

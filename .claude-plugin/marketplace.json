@@ -1,0 +1,14 @@
+{
+  "name": "krows",
+  "owner": { "name": "Krows", "email": "hello@krows.app", "url": "https://krows.app" },
+  "metadata": { "description": "Official Krows plugins: run your company from Claude." },
+  "plugins": [
+    {
+      "name": "krows",
+      "source": "./plugins/krows",
+      "description": "Run your company from Claude with Krows: sales, unpaid invoices, clients, expenses, products and team, and Krowsy to invoice, chase payments and book expenses.",
+      "category": "productivity",
+      "homepage": "https://krows.app"
+    }
+  ]
+}
